@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMBA 中学地理 中国・四国地方</title>
+<style>
+:root{--pri:#16a34a;--pri-d:#15803d;--pri-l:#dcfce7;--pink:#db2777;--pink-l:#fce7f3;--ink:#1f2937;--mute:#6b7280;--bg:#f0fdf4;--line:#d1d5db}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;font-size:1rem}
+header{background:var(--pri);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.95}
+main{max-width:820px;margin:0 auto;padding:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+nav.toc a{background:#fff;border:1px solid var(--pri);color:var(--pri-d);border-radius:999px;padding:3px 12px;font-size:.85rem;text-decoration:none}
+nav.toc a.done{background:var(--pri);color:#fff}
+.unit-card{background:#fff;border:2px solid var(--pri-l);border-radius:14px;padding:16px 20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.unit-card h2{margin:0 0 10px;font-size:1.2rem;color:var(--pri-d);border-left:6px solid var(--pri);padding-left:8px}
+.unit-card h3{margin:18px 0 4px;font-size:1.05rem;color:var(--pri-d);border-bottom:2px solid var(--pri-l);padding-bottom:2px}
+.unit-card p{margin:6px 0}
+.unit-card ol,.unit-card ul{margin:6px 0;padding-left:1.4em}
+.unit-card li{margin:4px 0}
+.unit-card b{color:#065f46}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.figs img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.diagram{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fafafa}
+.diagram svg{width:100%;height:auto;display:block}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem;line-height:1.6}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.tbl th{background:var(--pri-l);color:var(--pri-d)}
+.tbl td:first-child{background:#f9fafb;font-weight:bold;white-space:nowrap}
+.add{background:#fff7ed;border-left:5px solid #f59e0b;border-radius:6px;padding:6px 12px;margin:6px 0;font-size:.95rem;color:#7c2d12}
+.add::before{content:'理由・補足　';font-weight:bold;color:#b45309}
+ol.add,ul.add{margin:6px 0;padding:6px 12px 6px 2em}
+ol.add::before,ul.add::before{content:none}
+.maphint{font-size:.88rem;color:#6b7280}
+.maprow{margin:4px 0}
+.maplab{font-weight:bold;color:var(--pink)}
+.q .figs img{max-width:100%;cursor:zoom-in}
+.note{font-size:.92rem;color:#92400e;background:#fef3c7;border-radius:8px;padding:6px 12px;margin-top:8px}
+.go{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:9px 22px;font-size:1rem;cursor:pointer;margin-top:14px}
+.mini{display:none;margin-top:10px;background:var(--pink-l);border:2px solid #f9a8d4;border-radius:12px;padding:10px 14px}
+.mini.open{display:block}
+.mini h3{margin:0 0 6px;font-size:1rem;color:var(--pink);border:0}
+.score{font-size:.9rem;color:var(--pink);margin-left:8px}
+.pips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.pip{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #f9a8d4}
+.pip.on{background:var(--pink);border-color:var(--pink)}
+.help{font-size:.88rem;color:var(--mute);margin:0 0 6px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fff;border-radius:10px;border:1px dashed var(--pink);margin-bottom:10px;min-height:42px}
+.mchip{background:#fff;border:2px solid var(--pink);color:var(--pink);border-radius:8px;padding:2px 10px;cursor:pointer;font-size:.95rem}
+.mchip.sel{background:var(--pink);color:#fff}
+.mchip.used{display:none}
+.q{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;border:2px solid transparent}
+.q.ok{border-color:var(--pri);background:#f0fdf4}
+.q.ng{animation:shake .4s}
+.q .qn{font-weight:bold;color:var(--pink);margin-right:6px}
+.mdz{display:inline-block;min-width:5.5em;min-height:1.6em;border-bottom:3px solid var(--pink);margin:0 3px;text-align:center;cursor:pointer;vertical-align:bottom;background:#fff5fa;border-radius:6px 6px 0 0;padding:0 4px}
+.mdz.filled{color:var(--ink);font-weight:bold}
+.q.ok .mdz{border-color:var(--pri);color:var(--pri-d)}
+.choices{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
+.choice-btn{background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;font-size:.95rem;line-height:1.6}
+.choice-btn.right{background:var(--pri);color:#fff;border-color:var(--pri)}
+.choice-btn.wrong{background:#fee2e2;border-color:#ef4444}
+.exp{display:none;margin-top:6px;font-size:.92rem;color:#065f46;background:#ecfdf5;border-radius:8px;padding:6px 10px}
+.q.ok .exp{display:block}
+.banner{display:none;background:var(--pri);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:bold;margin-top:8px}
+.banner.show{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>GAMBA 中学地理　中国・四国地方</h1>
+  <p>江原予備校　各単元の説明を読んで、確認問題で理解をたしかめましょう。</p>
+</header>
+<main>
+  <nav class="toc" id="toc"></nav>
+  <div id="units"></div>
+</main>
+
+<script>
+const FJORD_SVG='';
+const UNITS = [
+{
+  id:'u1', title:'1. 県と3つの地域',
+  figs:['img/fig1_setsumei.png','img/fig2_setsumei.png'],
+  sections:[
+    {"h":"中国・四国地方の県","p":["中国地方は5県、四国地方は4県です。中国地方は鳥取県・島根県・岡山県・広島県・山口県、四国地方は徳島県・香川県・愛媛県・高知県です。","+ 県名と県庁所在地の名前がちがうのは、島根県（松江市）・香川県（高松市）・愛媛県（松山市）の3つです。まちがえやすいので、セットで覚えましょう。"],"table":{"head":["県","県庁所在地"],"rows":[["鳥取県","鳥取市"],["島根県","松江市"],["岡山県","岡山市"],["広島県","広島市"],["山口県","山口市"],["香川県","高松市"],["徳島県","徳島市"],["愛媛県","松山市"],["高知県","高知市"]]}},
+    {"h":"3つの地域に分ける","p":["中国・四国地方は、気候のちがいから、山陰・瀬戸内・南四国の3つに分けます。山陰は日本海側、瀬戸内は中央、南四国は太平洋側です。","+ 中国地方の瀬戸内海側は、山陽ともいいます。瀬戸内は、中国地方の南側と四国地方の北側をふくみます。"]},
+    {"h":"中国山地と四国山地","p":["中国山地は低くてなだらかな山地、四国山地は高くて険しい山地です。","+ 中国山地の最高峰は大山（鳥取県）です。四国山地の石鎚山（愛媛県）は、西日本でいちばん高い山です。吉野川（徳島県）や四万十川（高知県）は、四国山地から流れ出る川です。"]},
+    {"h":"瀬戸内海","p":["瀬戸内海は、本州と四国にはさまれた海で、たくさんの島があります。瀬戸内海国立公園に指定されています。"]}
+  ],
+  maps:[
+    {q:'地図の①②③に当てはまる県名を入れましょう。',img:'img/fig1_bangou.png',items:[['①','島根県'],['②','鳥取県'],['③','岡山県']],extra:['高知県']},
+    {q:'地図の④⑤⑥に当てはまる県名を入れましょう。',img:'img/fig1_bangou.png',items:[['④','山口県'],['⑤','広島県'],['⑥','香川県']],extra:['徳島県']},
+    {q:'地図の⑦⑧⑨に当てはまる県名を入れましょう。',img:'img/fig1_bangou.png',items:[['⑦','徳島県'],['⑧','愛媛県'],['⑨','高知県']],extra:['島根県']},
+    {q:'県名と県庁所在地の名前がちがう県の県庁所在地を、地図の番号に合わせて入れましょう。',img:'img/fig1_bangou.png',items:[['①','松江市'],['⑥','高松市'],['⑧','松山市']],extra:['山口市','広島市']},
+    {q:'地図の①〜⑤に当てはまる語を入れましょう。',img:'img/fig2_bangou.png',items:[['①','山陰地方'],['②','中国山地'],['③','瀬戸内地方'],['④','四国山地'],['⑤','南四国地方']],extra:['近畿地方']}
+  ],
+  extra:['6','3','宍道湖'],
+  fills:[
+    '中国地方は[5]県、四国地方は[4]県です。',
+    '県名と県庁所在地の名前がちがう県は、島根県の[松江]市、香川県の[高松]市、愛媛県の[松山]市です。',
+    '中国・四国地方は、日本海側の[山陰]、中央の[瀬戸内]、太平洋側の南四国の3つに分けます。',
+    '中国山地は[低く]てなだらか、四国山地は高くて[険しい]山地です。',
+    '中国山地の最高峰は、鳥取県にある[大山]です。'
+  ],
+  choices:[
+    {q:'県名と県庁所在地の名前がちがう県はどれですか。',o:['島根県','岡山県','広島県','高知県'],a:0,e:'島根県の県庁所在地は松江市です。ほかの3つは県名と同じ名前の市です。'},
+    {q:'愛媛県の県庁所在地はどこですか。',o:['松山市','松江市','今治市','高松市'],a:0,e:'愛媛県は松山市です。松江市は島根県、高松市は香川県の県庁所在地です。'},
+    {q:'中国・四国地方の政令指定都市の組み合わせとして、正しいものはどれですか。',o:['広島市と岡山市','広島市と松山市','岡山市と高松市','福山市と倉敷市'],a:0,e:'広島市（1980年）と岡山市（2009年）が政令指定都市です。'},
+    {q:'四国山地の特徴として、正しいものはどれですか。',o:['高くて険しい','低くてなだらか','火山が多い','広い平野が広がる'],a:0,e:'四国山地は高くて険しい山地です。低くてなだらかなのは中国山地です。'}
+  ]
+},
+{
+  id:'u2', title:'2. 気候',
+  figs:['img/fig3_setsumei.png'],
+  sections:[
+    {"h":"季節風と山地","p":["冬は、日本海から北西の季節風が吹き、中国山地にぶつかって、山陰に雪や雨を降らせます。夏は、太平洋から南東の季節風が吹き、四国山地にぶつかって、南四国に雨を降らせます。","+ 湿った風が山にぶつかると、風上側で雨や雪を降らせます。山をこえた風は水分が少なく、乾いた風になります。"]},
+    {"h":"瀬戸内の気候","p":["瀬戸内は、冬も夏も、山をこえた乾いた風が吹きます。そのため、一年中降水量が少なく、温暖です。","+ 雨が少ないので、水不足になりやすく、ため池や用水がつくられてきました。（くわしくは「農業・水産業」で学びます。）"]},
+    {"h":"山陰の雨温図（鳥取）","p":["鳥取は、冬（12月〜1月）に降水量が多く、年降水量は約1931mm、年平均気温は15.2℃です。","+ 冬の北西の季節風が、日本海から水分をはこんできて、雪や雨を降らせるためです。"],"fig":"img/climate_tottori_setsumei.png"},
+    {"h":"瀬戸内の雨温図（高松）","p":["高松は、一年中降水量が少なく、年降水量は約1150mm、年平均気温は16.7℃です。","+ 山陰・南四国と比べると、降水量がとても少ないことがわかります。"],"fig":"img/climate_takamatsu_setsumei.png"},
+    {"h":"南四国の雨温図（高知）","p":["高知は、夏（6月〜9月）に降水量が多く、年降水量は約2666mm、年平均気温は17.3℃です。","+ 夏の南東の季節風が、暖かい太平洋から水分をはこんできて、四国山地で大量の雨を降らせるためです。冬も暖かい気候です。"],"fig":"img/climate_kochi_setsumei.png"}
+  ],
+  maps:[
+    {q:'図の①②③に当てはまる語を入れましょう。（冬と夏で同じ番号です）',img:'img/fig3_bangou.png',items:[['①','山陰地方'],['②','瀬戸内地方'],['③','南四国地方']],extra:['近畿地方']},
+    {q:'この雨温図の都市と、その都市がある地域を入れましょう。',img:'img/climate_tottori_kuuran.png',items:[['都市','鳥取'],['地域','山陰地方']],extra:['高松','瀬戸内地方']},
+    {q:'この雨温図の都市と、その都市がある地域を入れましょう。',img:'img/climate_takamatsu_kuuran.png',items:[['都市','高松'],['地域','瀬戸内地方']],extra:['高知','南四国地方']},
+    {q:'この雨温図の都市と、その都市がある地域を入れましょう。',img:'img/climate_kochi_kuuran.png',items:[['都市','高知'],['地域','南四国地方']],extra:['鳥取','山陰地方']}
+  ],
+  extra:['南西','北東','湿った'],
+  fills:[
+    '冬は、日本海から[北西]の季節風が吹きます。',
+    '冬は、[山陰]に雪や雨が多く降ります。',
+    '夏は、太平洋から[南東]の季節風が吹き、[南四国]に雨を降らせます。',
+    '[瀬戸内]は、一年中降水量が少なく、温暖です。',
+    '山をこえた風は水分が少なくなり、[乾いた]風になります。'
+  ],
+  choices:[
+    {q:'夏に雨が多く、年降水量が約2666mmの都市はどれですか。',o:['高知','高松','鳥取','松江'],a:0,e:'高知は、夏の南東の季節風で雨が多く降ります。'},
+    {q:'一年中降水量が少ない地域はどれですか。',o:['瀬戸内','山陰','南四国','日本海側'],a:0,e:'瀬戸内は、冬も夏も山をこえた乾いた風が吹くので、降水量が少なくなります。'},
+    {q:'冬に降水量が多くなる雨温図は、どの都市のものですか。',o:['鳥取','高松','高知','岡山'],a:0,e:'鳥取は、冬の北西の季節風で雪や雨が多く、12月や1月の降水量が多くなります。'},
+    {q:'山をこえた風が乾いている理由として、正しいものはどれですか。',o:['山の風上側で、雨や雪を降らせて水分を失ったから。','砂漠の上を通ってきたから。','暖流の上を通ってきたから。','山の頂上で凍ったから。'],a:0,e:'湿った風は、山にぶつかって雨や雪を降らせるときに水分を失います。'}
+  ]
+},
+{
+  id:'u3', title:'3. 農業・水産業',
+  figs:['img/fig4_setsumei.png'],
+  sections:[
+    {"h":"山陰の農業と水産業","p":["鳥取県の境港は、漁獲高が中国・四国地方でトップの漁港で、ずわいがに・さば・あじなどがとれます。鳥取平野には鳥取砂丘があり、防風林・防砂林で風や砂を防ぎながら、らっきょうや日本なし（二十世紀なし）をつくっています。","+ 砂丘の砂は水はけがよいので、らっきょうの栽培に向いています。スプリンクラーなどのかんがい施設の技術は、世界の砂漠地帯に輸出されています。"]},
+    {"h":"岡山県と広島県","p":["岡山県の児島湾は、干拓で陸地を広げました。広島湾では、かきの養殖がさかんで、生産量は日本一です。","+ 干拓は、海や湖の一部をしきって水をぬき、陸地にすることです。"]},
+    {"h":"愛媛県のみかん","p":["愛媛県は雨が少なく、山の斜面の段々畑で、みかんをつくっています。みかんの生産量は全国2位（1位は和歌山県）です。入り江を利用した、まだいやはまちの養殖もさかんです。","+ 愛媛県は、みかんをふくむかんきつ類全体では、生産量が日本一です。段々畑は、日当たりと水はけがよく、みかんの栽培に向いています。1991年のオレンジの輸入自由化で、みかんの消費量は減りました。今は、出荷時期の早いハウスみかんや、ネーブル、伊予かんの栽培も増えています。"],"fig":"img/band_mikan_setsumei.png"},
+    {"h":"香川県の用水とため池","p":["香川県の讃岐平野は雨が少なく、ため池がたくさんつくられました。1974年には、吉野川から水を引く香川用水ができました。","+ 吉野川は徳島県を流れる川です。山をこえて香川県へ水を送ることで、水不足がやわらぎました。"]},
+    {"h":"高知県の促成栽培（なす）","p":["高知平野は、暖流の日本海流（黒潮）の影響で、冬も温暖です。九州の宮崎平野と同じように、この気候を生かして、ふつうより早い時期に出荷する促成栽培で、なすやピーマンをつくっています。なすの生産量は全国1位です。","+ 冬でもビニールハウスで野菜を育てるので、ほかの産地の野菜が少ない時期に高く売ることができます。"],"fig":"img/band_nasu_setsumei.png"},
+    {"h":"ピーマンの生産量","p":["ピーマンの生産量1位は茨城県で、高知県は4位です。"],"fig":"img/band_piman_setsumei.png"}
+  ],
+  maps:[
+    {q:'地図の①〜⑤に当てはまる語を入れましょう。',img:'img/fig4_bangou.png',items:[['①','境港市'],['②','鳥取平野・鳥取砂丘'],['③','中国山地'],['④','児島湾'],['⑤','カルスト地形']],extra:['宍道湖']},
+    {q:'地図の⑥〜⑩に当てはまる語を入れましょう。',img:'img/fig4_bangou.png',items:[['⑥','広島湾'],['⑦','愛媛県'],['⑧','四国山地'],['⑨','高知平野'],['⑩','吉野川・香川用水・讃岐平野']],extra:['室戸岬']},
+    {q:'みかんの生産量の割合です。県名を入れましょう。',img:'img/band_mikan_kuuran.png',items:[['1つ目','和歌山'],['2つ目','愛媛'],['3つ目','静岡'],['4つ目','熊本'],['上の線','長崎']],extra:['鹿児島']},
+    {q:'なすの生産量の割合です。県名を入れましょう。',img:'img/band_nasu_kuuran.png',items:[['1つ目','高知'],['2つ目','熊本'],['3つ目','群馬'],['上の線（左）','福岡'],['上の線（右）','茨城']],extra:['栃木']},
+    {q:'ピーマンの生産量の割合です。県名を入れましょう。',img:'img/band_piman_kuuran.png',items:[['1つ目','茨城'],['2つ目','宮崎'],['3つ目','鹿児島'],['4つ目','高知'],['上の線','岩手']],extra:['長野']}
+  ],
+  extra:['抑制栽培','しいたけ'],
+  fills:[
+    '鳥取県の[境港]では、ずわいがになどの水揚げが多くなっています。',
+    '鳥取平野には[鳥取砂丘]があり、らっきょうや日本なしがつくられています。',
+    '砂丘の害を防ぐため、[防風]林と[防砂]林がつくられています。',
+    '愛媛県では、入り江を利用して、まだいや[はまち]の養殖がさかんです。',
+    '岡山県の児島湾は、[干拓]で陸地を広げました。',
+    '広島湾では[かき]の養殖がさかんで、生産量は日本一です。',
+    '愛媛県は、山の斜面の[段々畑]で、みかんをつくっています。',
+    '香川県には、吉野川から水を引く[香川用水]があります。',
+    '高知平野では、出荷時期を早める[促成栽培]がさかんです。'
+  ],
+  choices:[
+    {q:'かきの養殖の生産量が日本一の県はどれですか。',o:['広島県','岡山県','香川県','愛媛県'],a:0,e:'広島湾でかきの養殖がさかんで、生産量は広島県が日本一です。'},
+    {q:'みかんの生産量で、愛媛県は全国何位ですか。（2025年産）',o:['2位','1位','3位','5位'],a:0,e:'1位は和歌山県、2位が愛媛県です。かんきつ類全体では愛媛県が日本一です。'},
+    {q:'ピーマンの生産量が日本一の県はどれですか。（2025年産）',o:['茨城県','高知県','宮崎県','岩手県'],a:0,e:'1位は茨城県です。高知県は4位です。'},
+    {q:'なすの生産量が日本一の県はどれですか。（2025年産）',o:['高知県','熊本県','群馬県','茨城県'],a:0,e:'なすは高知県が1位で、全国の約13.8%を生産しています。'},
+    {q:'讃岐平野にため池が多い理由として、正しいものはどれですか。',o:['雨が少なく、水が不足しやすいから。','雨が多すぎるから。','雪が多いから。','火山が近いから。'],a:0,e:'瀬戸内は降水量が少ないので、水をためておくため池がつくられました。'}
+  ]
+},
+{
+  id:'u4', title:'4. 交通',
+  figs:['img/fig5_setsumei.png'],
+  sections:[
+    {"h":"本州四国連絡橋","p":["本州と四国を結ぶ橋は、3つのルートがあります。","+ 明石海峡大橋は、世界最長級のつり橋です。（2022年に、トルコの橋が世界最長になりました。）瀬戸大橋は、鉄道と道路を一緒に通す橋です。"],"table":{"head":["ルート","通称","開通"],"rows":[["A 尾道—今治","しまなみ海道","1999年"],["B 児島—坂出","瀬戸大橋","1988年"],["C 神戸—鳴門","明石海峡大橋","1998年"]]}},
+    {"h":"陸の交通","p":["中国地方には、山陽新幹線と山陽自動車道が瀬戸内側を、中国自動車道が山あいを通っています。","+ 山陽新幹線は新大阪と博多を結びます。中国自動車道は大阪府から山口県まで、山陽自動車道は兵庫県から山口県まで走っています。"]},
+    {"h":"ストロー現象","p":["交通網が整備されると、周辺の地域から、若者などが大都市へ流れこむ、ストロー現象が起こることがあります。","+ 橋ができて、四国から大阪や岡山、広島などの大都市へ買い物に行く人が増え、地元の商店街がさびれるなどの影響が出ました。人が出ていく地域では過疎化、人が集まる都市では過密化が問題になります。"]}
+  ],
+  maps:[
+    {q:'地図の①〜④に当てはまる語を入れましょう。',img:'img/fig5_bangou.png',items:[['①','しまなみ海道'],['②','瀬戸大橋'],['③','明石海峡大橋'],['④','本四連絡橋']],extra:['アクアライン']},
+    {q:'地図の⑤〜⑧に当てはまる語を入れましょう。',img:'img/fig5_bangou.png',items:[['⑤','瀬戸内工業地域'],['⑥','山陽新幹線'],['⑦','中国自動車道'],['⑧','山陽自動車道']],extra:['東北新幹線']}
+  ],
+  extra:['関門橋','東海道新幹線','ドーナツ'],
+  fills:[
+    '本州と四国を結ぶ橋を[本四連絡橋]といいます。',
+    '1988年に開通した、児島—坂出ルートの橋は[瀬戸大橋]です。',
+    '尾道—今治ルートは、[しまなみ海道]と呼ばれています。',
+    '神戸—鳴門ルートには、世界最長級のつり橋の[明石海峡大橋]があります。',
+    '交通が便利になって、人や物が大都市に吸いよせられる現象を[ストロー]現象といいます。',
+    '中国地方の山あいを通る高速道路は[中国]自動車道です。'
+  ],
+  choices:[
+    {q:'世界最長級のつり橋はどれですか。',o:['明石海峡大橋','瀬戸大橋','しまなみ海道','レインボーブリッジ'],a:0,e:'神戸—鳴門ルートの明石海峡大橋は、世界最長級のつり橋です。'},
+    {q:'1988年に開通した、児島—坂出ルートの通称はどれですか。',o:['瀬戸大橋','明石海峡大橋','しまなみ海道','関門橋'],a:0,e:'児島—坂出ルートは、瀬戸大橋です。'},
+    {q:'1999年に開通した、尾道—今治ルートの通称はどれですか。',o:['しまなみ海道','瀬戸大橋','明石海峡大橋','アクアライン'],a:0,e:'尾道—今治ルートは、しまなみ海道と呼ばれています。'},
+    {q:'ストロー現象の説明として、正しいものはどれですか。',o:['交通が便利になり、人や物が大都市に吸いよせられる現象。','大都市の人が地方へ引っこしする現象。','海水の温度が上がる現象。','雨が少なくなる現象。'],a:0,e:'ストローで飲み物を吸いあげるように、人や物が大都市へ移ることから、この名前がつきました。'}
+  ]
+},
+{
+  id:'u5', title:'5. 工業・都市と地域の課題',
+  figs:['img/fig6_setsumei.png'],
+  sections:[
+    {"h":"瀬戸内工業地域","p":["瀬戸内工業地域は、瀬戸内海の沿岸にできた工業地域です。製造品出荷額は約37.5兆円（2024年経済構造実態調査）です。石油化学工業や鉄鋼業などがさかんです。","+ 海に面していて、船で原料や製品を運びやすいことが、発達の理由です。塩田の跡地などが工業用地になりました。高速道路や橋で結ばれ、交通も便利です。"]},
+    {"h":"各地の工業都市","p":["各地の工業都市は、次のとおりです。"],"ul":["倉敷市（岡山県）の水島臨海工業地帯：児島湾の干拓と埋め立てでつくられ、高梁川の河口などを埋め立ててつくられ、大規模な石油化学・鉄鋼のコンビナートがあります。パイプラインで工場を結んでいます。","福山市（広島県）：鉄鋼業がさかんです。","周南市（山口県）：石油化学コンビナートがあります。","新居浜市（愛媛県）：別子銅山から発達し、現在は石油化学工業がさかんです。"],"p2":["+ コンビナートは、原料を送るパイプラインなどで、関連する工場を結びつけた、工場の集まりです。"]},
+    {"h":"広島市","p":["広島市は、中国・四国地方の中枢都市で、政令指定都市です。太田川河口の三角州に発達し、自動車工業がさかんです。1945年8月6日に原子爆弾が落とされ、平和記念都市になりました。原爆ドームは世界遺産です。人口の流入が多く、過密化が問題になっています。","+ 原爆ドームは、1996年に世界文化遺産に登録されました。中枢都市は、国の出先機関や大企業の支店が集まる、地方の中心となる都市です。"]},
+    {"h":"瀬戸内海の赤潮","p":["工場廃水や家庭廃水で、海が富栄養化し、プランクトンが異常に発生して、海中の酸素が不足し、魚や貝が死ぬ赤潮が、瀬戸内海で問題になりました。","+ 1973年の法律で、排水の規制が進みました。最近は、海の栄養分が不足して、のりやかきの育ちが悪くなる問題も起きています。"]},
+    {"h":"過疎化と町おこし","p":["島根県・鳥取県や離島では、人口が減る過疎化が進み、65歳以上の人が半数をこえる限界集落もあります。町おこしとして、徳島県の上勝町では、料理にそえる葉っぱを売る、葉っぱビジネスが行われています。","+ 過疎化は、人口が減って、地域の暮らしを続けるのがむずかしくなることです。"]}
+  ],
+  maps:[
+    {q:'地図の①〜④に当てはまる語を入れましょう。',img:'img/fig6_bangou.png',items:[['①','広島市'],['②','島根県'],['③','倉敷市'],['④','新居浜市']],extra:['岡山市']},
+    {q:'地図の⑤〜⑦に当てはまる語を入れましょう。',img:'img/fig6_bangou.png',items:[['⑤','福山市'],['⑥','周南市'],['⑦','瀬戸内海']],extra:['日本海']}
+  ],
+  extra:['石見銀山','塩田'],
+  fills:[
+    '広島市は、[太田川]河口の三角州に発達した都市です。',
+    '広島市の[原爆ドーム]は、世界遺産に登録されています。',
+    '倉敷市の[水島]臨海工業地帯には、石油化学コンビナートがあります。',
+    '福山市では[鉄鋼]業がさかんです。',
+    '広島市は、[自動車]工業がさかんな中国地方の中心都市です。',
+    '工場廃水や家庭廃水で、プランクトンが異常発生する現象を[赤潮]といいます。',
+    '人口が減って、地域の暮らしがむずかしくなることを[過疎]といいます。',
+    '人口が集中しすぎることを[過密]といい、広島市などで問題になっています。',
+    '町おこしとして、徳島県の[上勝]町は、料理にそえる葉っぱを売っています。',
+    '石油化学コンビナートは、倉敷市や周南市、[新居浜]市などにあります。'
+  ],
+  choices:[
+    {q:'1945年8月6日に原子爆弾が落とされ、平和記念都市となった都市はどれですか。',o:['広島市','長崎市','呉市','福山市'],a:0,e:'広島市です。長崎市には8月9日に落とされました。'},
+    {q:'石油化学コンビナートがない都市はどれですか。',o:['福山市','倉敷市','周南市','新居浜市'],a:0,e:'福山市は鉄鋼業がさかんな都市です。'},
+    {q:'瀬戸内海で赤潮が起こる原因として、正しいものはどれですか。',o:['工場廃水や家庭廃水で、プランクトンが異常に増えるから。','海水温が下がるから。','火山がふんかするから。','雨が降らないから。'],a:0,e:'栄養分の多い排水が流れこむと、プランクトンが異常に発生して赤潮になります。'},
+    {q:'人口が減って、地域の暮らしを続けるのがむずかしくなることを何といいますか。',o:['過疎','過密','ストロー現象','ヒートアイランド現象'],a:0,e:'人口が減ることを過疎といいます。人口が集中しすぎることは過密です。'}
+  ]
+},
+{
+  id:'u6', title:'6. 入試によく出る内容',
+  figs:[],
+  sections:[
+    {"h":"世界遺産","p":["広島県の原爆ドームと厳島神社（ともに1996年）、島根県の石見銀山遺跡とその文化的景観（2007年）が、世界遺産に登録されています。","+ 厳島神社は、海の上に建つ鳥居で有名な神社です。石見銀山は、かつて世界の銀の産出に大きな役割を果たした銀山の跡です。"]},
+    {"h":"政令指定都市","p":["中国・四国地方の政令指定都市は、広島市（1980年）と岡山市（2009年）です。"]},
+    {"h":"自然災害","p":["2018年の西日本豪雨では、広島県・岡山県・愛媛県などで、土砂くずれや川の氾濫による大きな被害が出ました。南海トラフ巨大地震が起こると、四国の太平洋側で、強いゆれと津波の被害が心配されています。","+ ハザードマップで、自分の地域の危険な場所や避難場所を、前もって確認しておくことが大切です。"]},
+    {"h":"特産物とまち","p":["各地の特産物やまちの特徴です。"],"ul":["今治市（愛媛県）：造船業とタオル","倉敷市児島（岡山県）：ジーンズ","高知県馬路村：ゆず","山口県：秋吉台（カルスト地形）と秋芳洞（鍾乳洞）","島根県の宍道湖：しじみ","鳥取県：人口が全国でいちばん少ない県"]}
+  ],
+  maps:[],
+  extra:['出雲大社','阪神・淡路大震災'],
+  fills:[
+    '広島県の厳島神社と[原爆ドーム]は、ともに1996年に世界遺産に登録されました。',
+    '島根県の[石見銀山]は、2007年に世界遺産に登録されました。',
+    '政令指定都市は、広島市と[岡山]市です。',
+    '2018年に、西日本で大きな被害を出した災害を[西日本豪雨]といいます。',
+    '四国の太平洋側で、地震と津波が心配されている地震は[南海トラフ]巨大地震です。',
+    '愛媛県の今治市は、造船業と[タオル]で知られています。',
+    '山口県には、日本最大級のカルスト地形の[秋吉台]があります。'
+  ],
+  choices:[
+    {q:'世界遺産に登録されていないものはどれですか。',o:['松江城','原爆ドーム','厳島神社','石見銀山'],a:0,e:'松江城は国宝ですが、世界遺産ではありません。'},
+    {q:'ジーンズの生産で知られる、岡山県の地域はどこですか。',o:['倉敷市児島','今治市','新居浜市','福山市'],a:0,e:'倉敷市の児島は、ジーンズの産地として知られています。'},
+    {q:'人口がいちばん少ない県はどれですか。',o:['鳥取県','島根県','高知県','徳島県'],a:0,e:'鳥取県は、人口が全国でいちばん少ない県です。'},
+    {q:'政令指定都市はどれですか。',o:['広島市','松山市','高松市','山口市'],a:0,e:'中国・四国地方の政令指定都市は、広島市と岡山市です。'}
+  ]
+}
+];
+const $ = (s,r=document)=>r.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+
+const HINT={
+ 'fig1_bangou|島根県':'県庁所在地は松江市',
+ 'fig1_bangou|鳥取県':'県庁所在地は鳥取市。人口が全国でいちばん少ない',
+ 'fig1_bangou|岡山県':'県庁所在地は岡山市（政令指定都市）',
+ 'fig1_bangou|山口県':'中国地方の西のはしの県',
+ 'fig1_bangou|広島県':'県庁所在地は広島市（政令指定都市）',
+ 'fig1_bangou|香川県':'県庁所在地は高松市。四国でいちばん面積が小さい',
+ 'fig1_bangou|徳島県':'県庁所在地は徳島市',
+ 'fig1_bangou|愛媛県':'県庁所在地は松山市',
+ 'fig1_bangou|高知県':'県庁所在地は高知市。太平洋に面している',
+ 'fig1_bangou|松江市':'島根県の県庁所在地',
+ 'fig1_bangou|高松市':'香川県の県庁所在地',
+ 'fig1_bangou|松山市':'愛媛県の県庁所在地',
+ 'fig2_bangou|山陰地方':'中国地方の日本海側',
+ 'fig2_bangou|中国山地':'低くてなだらかな山地',
+ 'fig2_bangou|瀬戸内地方':'中央。降水量が少ない',
+ 'fig2_bangou|四国山地':'高くて険しい山地',
+ 'fig2_bangou|南四国地方':'四国の太平洋側。夏に雨が多い',
+ 'fig3_bangou|山陰地方':'冬の北西の季節風で、雪や雨が多い',
+ 'fig3_bangou|瀬戸内地方':'冬も夏も山をこえた乾いた風で、降水量が少ない',
+ 'fig3_bangou|南四国地方':'夏の南東の季節風で、雨が多い',
+ 'climate_tottori_kuuran|鳥取':'冬に降水量が多い',
+ 'climate_tottori_kuuran|山陰地方':'日本海側',
+ 'climate_takamatsu_kuuran|高松':'一年中降水量が少ない',
+ 'climate_takamatsu_kuuran|瀬戸内地方':'中央。降水量が少ない',
+ 'climate_kochi_kuuran|高知':'夏に降水量が多い',
+ 'climate_kochi_kuuran|南四国地方':'太平洋側',
+ 'fig4_bangou|境港市':'鳥取県。ずわいがになどの水揚げが多い',
+ 'fig4_bangou|鳥取平野・鳥取砂丘':'らっきょうや日本なし（二十世紀なし）',
+ 'fig4_bangou|中国山地':'低くてなだらかな山地',
+ 'fig4_bangou|児島湾':'岡山県。干拓で陸地を広げた',
+ 'fig4_bangou|カルスト地形':'山口県の秋吉台など。石灰岩が侵食された地形',
+ 'fig4_bangou|広島湾':'かきの養殖が日本一',
+ 'fig4_bangou|愛媛県':'段々畑でみかんをつくる。まだいの養殖',
+ 'fig4_bangou|四国山地':'高くて険しい山地',
+ 'fig4_bangou|高知平野':'暖流の黒潮で温暖。促成栽培がさかん',
+ 'fig4_bangou|吉野川・香川用水・讃岐平野':'雨が少なく、ため池が多い',
+ 'band_mikan_kuuran|和歌山':'みかんの生産量が全国1位',
+ 'band_mikan_kuuran|愛媛':'全国2位。かんきつ類全体では日本一',
+ 'band_mikan_kuuran|静岡':'全国3位',
+ 'band_mikan_kuuran|熊本':'全国4位',
+ 'band_mikan_kuuran|長崎':'全国5位',
+ 'band_nasu_kuuran|高知':'なすの生産量が全国1位',
+ 'band_nasu_kuuran|熊本':'全国2位',
+ 'band_nasu_kuuran|群馬':'全国3位',
+ 'band_nasu_kuuran|福岡':'全国4位',
+ 'band_nasu_kuuran|茨城':'全国5位',
+ 'band_piman_kuuran|茨城':'ピーマンの生産量が全国1位',
+ 'band_piman_kuuran|宮崎':'全国2位',
+ 'band_piman_kuuran|鹿児島':'全国3位',
+ 'band_piman_kuuran|高知':'全国4位。促成栽培',
+ 'band_piman_kuuran|岩手':'全国5位',
+ 'fig5_bangou|しまなみ海道':'尾道—今治ルート（1999年）',
+ 'fig5_bangou|瀬戸大橋':'児島—坂出ルート（1988年）',
+ 'fig5_bangou|明石海峡大橋':'神戸—鳴門ルート（1998年）。世界最長級のつり橋',
+ 'fig5_bangou|本四連絡橋':'本州と四国を結ぶ3つのルート',
+ 'fig5_bangou|瀬戸内工業地域':'点線の楕円で囲んだ地域',
+ 'fig5_bangou|山陽新幹線':'赤い線。新大阪から博多まで',
+ 'fig5_bangou|中国自動車道':'緑の線。山あいを通る',
+ 'fig5_bangou|山陽自動車道':'紫の線。瀬戸内側を通る',
+ 'fig6_bangou|広島市':'中枢都市。原爆ドームは世界遺産',
+ 'fig6_bangou|島根県':'過疎化が進み、町おこしが行われている',
+ 'fig6_bangou|倉敷市':'水島臨海工業地帯。石油化学コンビナート',
+ 'fig6_bangou|新居浜市':'愛媛県。石油化学コンビナート',
+ 'fig6_bangou|福山市':'鉄鋼業がさかん',
+ 'fig6_bangou|周南市':'山口県。石油化学コンビナート',
+ 'fig6_bangou|瀬戸内海':'赤潮が問題になった海'
+};
+function hintOf(img,ans){const k=img.split('/').pop().replace('.png','')+'|'+ans;return HINT[k]||'';}
+function makeBank(words){
+  const st={active:null,chips:{}};
+  const bank=el('div','bank');
+  shuffle(words).forEach(w=>{
+    const c=el('span','mchip',w);c.dataset.w=w;
+    c.onclick=()=>{ if(c.classList.contains('used'))return; if(st.active)st.active.classList.remove('sel'); st.active=(st.active===c)?null:c; if(st.active)st.active.classList.add('sel'); };
+    bank.appendChild(c);st.chips[w]=c;
+  });
+  st.bank=bank;return st;
+}
+function makeBlank(st,ans,q,blanks,onOk){
+  const b=el('span','mdz','　');b.dataset.ans=ans;b.dataset.cur='';
+  b.onclick=()=>{
+    if(q.classList.contains('ok'))return;
+    if(b.dataset.cur){ st.chips[b.dataset.cur].classList.remove('used'); b.dataset.cur='';b.textContent='　';b.classList.remove('filled'); return; }
+    if(!st.active)return;
+    const w=st.active.dataset.w;b.dataset.cur=w;b.textContent=w;b.classList.add('filled');st.active.classList.remove('sel');st.active.classList.add('used');st.active=null;
+    if(blanks.every(x=>x.dataset.cur)){
+      if(blanks.every(x=>x.dataset.cur===x.dataset.ans)){q.classList.add('ok');onOk();}
+      else{q.classList.add('ng');setTimeout(()=>{q.classList.remove('ng');blanks.forEach(x=>{st.chips[x.dataset.cur].classList.remove('used');x.dataset.cur='';x.textContent='　';x.classList.remove('filled');});},700);}
+    }
+  };
+  blanks.push(b);return b;
+}
+function para(t){ if(t.startsWith('+')){const d=el('div','add',t.replace(/^\+ ?/,''));return d;} return el('p',null,t); }
+function figImg(src,alt,parent){
+  const img=new Image();img.src=src;img.alt=alt;img.title='クリックで大きく表示';img.onclick=()=>window.open(src,'_blank');
+  img.onerror=()=>{img.remove();if(parent&&!parent.children.length)parent.remove();};
+  return img;
+}
+
+function buildUnit(u){
+  const card=el('section','unit-card');card.id=u.id;
+  card.appendChild(el('h2',null,u.title));
+  if(u.figs.length){
+    const f=el('div','figs');
+    u.figs.forEach(src=>f.appendChild(figImg(src,u.title+'の図',f)));
+    card.appendChild(f);
+  }
+  u.sections.forEach(s=>{
+    card.appendChild(el('h3',null,s.h));
+    (s.p||[]).forEach(t=>card.appendChild(para(t)));
+    if(s.ol){const o=el('ol','add');s.ol.forEach(t=>o.appendChild(el('li',null,t)));card.appendChild(o);}
+    if(s.ul){const o=el('ul',s.ul[0].startsWith('+')?'add':null);s.ul.forEach(t=>o.appendChild(el('li',null,t.replace(/^\+ ?/,''))));card.appendChild(o);}
+    if(s.table){const t=el('table','tbl');let h='<tr>'+s.table.head.map(x=>'<th>'+x+'</th>').join('')+'</tr>';s.table.rows.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';});t.innerHTML=h;card.appendChild(t);}
+    if(s.svg==='fjord'){card.appendChild(el('div','diagram',FJORD_SVG));}
+    (s.p2||[]).forEach(t=>card.appendChild(para(t)));
+    if(s.fig){const f=el('div','figs');f.appendChild(figImg(s.fig,s.h+'の図',f));card.appendChild(f);}
+  });
+  if(u.note)card.appendChild(el('div','note',u.note));
+
+  const maps=u.maps||[];
+  const total=u.fills.length+maps.length+u.choices.length;
+  const go=el('button','go','確認問題を始める');go.dataset.go=u.id;
+  const mini=el('div','mini');
+  go.onclick=()=>mini.classList.toggle('open');
+  card.appendChild(go);
+
+  const head=el('h3',null,'確認問題（全'+total+'問）<span class="score">0 / '+total+'</span>');
+  mini.appendChild(head);
+  const scoreEl=head.querySelector('.score');
+  const pips=el('div','pips');
+  const pipEls=[];for(let i=0;i<total;i++){const p=el('div','pip');pips.appendChild(p);pipEls.push(p);}
+  mini.appendChild(pips);
+  mini.appendChild(el('p','help','【空らん問題】下の語を1つ選んでから、空らんをクリックして入れます。入れた語をもどすときは、その空らんをもう一度クリックします。'));
+
+  const answers=[];u.fills.forEach(t=>{(t.match(/\[[^\]]+\]/g)||[]).forEach(m=>answers.push(m.slice(1,-1)));});
+  const st=makeBank([...new Set(answers.concat(u.extra||[]))]);
+  mini.appendChild(st.bank);
+
+  let score=0;
+  function addScore(){
+    pipEls[score].classList.add('on');score++;scoreEl.textContent=score+' / '+total;
+    if(score===total){banner.classList.add('show');const a=document.querySelector('#toc a[href="#'+u.id+'"]');if(a)a.classList.add('done');card.dataset.clear='1';}
+  }
+  let qn=0;
+  u.fills.forEach(t=>{
+    qn++;
+    const q=el('div','q');q.appendChild(el('span','qn','問'+qn));
+    const blanks=[];
+    t.split(/(\[[^\]]+\])/).forEach(p=>{
+      if(/^\[[^\]]+\]$/.test(p)) q.appendChild(makeBlank(st,p.slice(1,-1),q,blanks,addScore));
+      else q.appendChild(document.createTextNode(p));
+    });
+    mini.appendChild(q);
+  });
+  maps.forEach(m=>{
+    qn++;
+    const q=el('div','q');q.appendChild(el('span','qn','問'+qn));q.appendChild(document.createTextNode(m.q));
+    const f=el('div','figs');f.appendChild(figImg(m.img,'地図',f));q.appendChild(f);
+    const mst=makeBank(m.items.map(x=>x[1]).concat(m.extra||[]));
+    q.appendChild(mst.bank);
+    const blanks=[];
+    m.items.forEach(it=>{
+      const row=el('div','maprow');row.appendChild(el('span','maplab',it[0]+'　'));
+      row.appendChild(makeBlank(mst,it[1],q,blanks,addScore));
+      {const h=hintOf(m.img,it[1]);if(h)row.appendChild(el('span','maphint','　'+h));}
+      q.appendChild(row);return;
+      row.appendChild(makeBlank(mst,it[1],q,blanks,addScore));
+      q.appendChild(row);
+    });
+    mini.appendChild(q);
+  });
+  u.choices.forEach(c=>{
+    qn++;
+    const q=el('div','q');q.appendChild(el('span','qn','問'+qn));q.appendChild(document.createTextNode(c.q));
+    const box=el('div','choices');
+    c.o.forEach((opt,i)=>{
+      const b=el('button','choice-btn',opt);b.dataset.i=i;
+      b.onclick=()=>{
+        if(q.classList.contains('ok'))return;
+        if(i===c.a){b.classList.add('right');q.classList.add('ok');box.querySelectorAll('button').forEach(x=>x.disabled=true);addScore();}
+        else{b.classList.add('wrong');b.disabled=true;}
+      };
+      box.appendChild(b);
+    });
+    q.appendChild(box);
+    if(c.e)q.appendChild(el('div','exp','解説：'+c.e));
+    mini.appendChild(q);
+  });
+  const banner=el('div','banner','全問正解です。この単元は終了です。');
+  mini.appendChild(banner);
+  card.appendChild(mini);
+  return card;
+}
+
+const toc=$('#toc'),units=$('#units');
+UNITS.forEach(u=>{
+  const a=el('a',null,u.title);a.href='#'+u.id;toc.appendChild(a);
+  units.appendChild(buildUnit(u));
+});
+</script>
+</body>
+</html>
